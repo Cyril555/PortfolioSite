@@ -50,12 +50,8 @@
   line-height: 1.02;
   letter-spacing: -0.035em;
   text-wrap: balance;
-}
-
-@media (min-width: 900px) {
-  .title {
-    text-wrap: nowrap;
-  }
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 
 .sub {
