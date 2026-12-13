@@ -9,7 +9,7 @@
   margin-top: 28px;
   font-size: 26px;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   line-height: 1.2;
 }
 
@@ -53,8 +53,8 @@
 
 .quote p {
   font-size: 24px;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 1.35;
 }
 
@@ -62,10 +62,9 @@
   display: block;
   margin-top: 12px;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -83,7 +82,7 @@
   padding: 10px 14px;
   border-top: 1px solid var(--line);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   line-height: 1.5;
   color: var(--muted);

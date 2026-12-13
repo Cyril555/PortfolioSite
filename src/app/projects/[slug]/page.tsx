@@ -7,6 +7,8 @@ import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
 import ProjectIcon from "@/components/ProjectIcon";
 import ArticleBody from "@/components/ArticleBody";
+import CaseStage from "@/components/CaseStage";
+import { SKETCHES } from "@/components/sketches/drawings";
 import styles from "./project.module.css";
 
 interface Props {
@@ -79,7 +81,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Nav mode="page" current="work-page" />
 
-      <main>
+      <main style={{ ["--accent" as string]: `var(--${SKETCHES[project.slug]?.domain ?? "technology"})` }}>
         <header className={`frame ${styles.header}`}>
           <aside className={styles.facts}>
             <span className={styles.glyph}>
@@ -105,6 +107,8 @@ export default async function ProjectPage({ params }: Props) {
             )}
           </Reveal>
         </header>
+
+        <CaseStage slug={project.slug} />
 
         <section className={`frame ${styles.metrics}`} aria-label="Key figures">
           {project.metrics.map((m) => (

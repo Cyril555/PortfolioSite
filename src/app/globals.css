@@ -11,51 +11,75 @@ html {
 
 :root,
 [data-theme='light'] {
-  /* Light body */
-  --bg: #ffffff;
-  --panel: #f4f4f4;
-  --fg: #1e2124;
-  --fg-soft: #45494e;
-  --muted: #5f6368;
-  --line: #dcdddf;
-  --line-strong: #1e2124;
+  /* Light body: warm paper, deep ink */
+  --bg: #fbf8f3;
+  --panel: #f2ece2;
+  --fg: #1c2333;
+  --fg-soft: #434b5c;
+  --muted: #5e6574;
+  --line: #e3dccf;
+  --line-strong: #1c2333;
 
-  /* Dark bands (hero, contact, footer) */
-  --ink: #0e0f11;
-  --ink-2: #16181b;
-  --ink-fg: #eceded;
-  --ink-muted: #8d9197;
-  --ink-line: rgba(236, 237, 237, 0.14);
-  --ink-grid: rgba(236, 237, 237, 0.05);
+  /* Discipline colours: colour always says which discipline a thing belongs to */
+  --medicine: #0f7c6e;
+  --technology: #2f5bd3;
+  --strategy: #d9502f;
+  --sun: #f2b33d;
+  --medicine-soft: #dcefe9;
+  --technology-soft: #e1e8fb;
+  --strategy-soft: #fbe4dc;
+
+  /* Deep bands (hero, contact, footer) */
+  --ink: #14203a;
+  --ink-2: #1b2948;
+  --ink-fg: #f6f1e8;
+  --ink-muted: #a9b1c3;
+  --ink-line: rgba(246, 241, 232, 0.16);
+  --ink-grid: rgba(246, 241, 232, 0.05);
 
   --sans: var(--font-sans), "Helvetica Neue", Helvetica, sans-serif;
-  --mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: var(--font-serif), Baskerville, "Baskerville Old Face", Georgia, serif;
+  /* Labels now use the sans in sentence case; --mono stays as an alias so older rules keep working */
+  --mono: var(--sans);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --max: 1240px;
   --gutter: 40px;
 
   /* Aliases used by the project detail page */
-  --accent: var(--fg);
+  --accent: var(--technology);
   --border: var(--line);
   --card: var(--panel);
   --ink-soft: var(--fg-soft);
-  --display: var(--sans);
-  --serif: var(--sans);
+  --display: var(--serif);
 }
 
 [data-theme='dark'] {
-  --bg: #0e0f11;
-  --panel: #17191c;
-  --fg: #eceded;
-  --fg-soft: #b9bcc0;
-  --muted: #8d9197;
-  --line: #34383d;
-  --line-strong: #eceded;
+  --bg: #0f1626;
+  --panel: #18213a;
+  --fg: #f1ece3;
+  --fg-soft: #c3c8d4;
+  --muted: #98a0b3;
+  --line: #2c3753;
+  --line-strong: #f1ece3;
 
-  --ink: #000000;
-  --ink-2: #0b0c0e;
-  --ink-line: rgba(236, 237, 237, 0.2);
-  --ink-grid: rgba(236, 237, 237, 0.09);
+  --medicine: #3cc0a9;
+  --technology: #7d9cf5;
+  --strategy: #f28a6c;
+  --medicine-soft: #143a39;
+  --technology-soft: #1c2b55;
+  --strategy-soft: #3d2420;
+
+  --ink: #0a1020;
+  --ink-2: #111a30;
+  --ink-line: rgba(241, 236, 227, 0.2);
+  --ink-grid: rgba(241, 236, 227, 0.08);
+}
+
+/* Headings are set in Baskerville everywhere */
+h1, h2, h3, .serif {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 body {
@@ -98,19 +122,22 @@ img {
 
 /* Dark band: re-scope the tokens so every component inside inverts automatically */
 .tone-dark {
-  --bg: #111315;
-  --panel: #1a1d20;
-  --fg: #eceded;
-  --fg-soft: #b9bcc0;
-  --muted: #8d9197;
-  --line: rgba(236, 237, 237, 0.13);
-  --line-strong: #eceded;
+  --bg: #14203a;
+  --panel: #1b2948;
+  --fg: #f6f1e8;
+  --fg-soft: #ccd2de;
+  --muted: #a9b1c3;
+  --line: rgba(246, 241, 232, 0.14);
+  --line-strong: #f6f1e8;
+  --medicine: #3cc0a9;
+  --technology: #8aa6f7;
+  --strategy: #f28a6c;
 }
 
 [data-theme='dark'] .tone-dark {
-  --bg: #050506;
-  --panel: #111316;
-  --line: rgba(236, 237, 237, 0.2);
+  --bg: #0a1020;
+  --panel: #111a30;
+  --line: rgba(241, 236, 227, 0.2);
 }
 
 /* Shared: a framed container whose side rules run the full height of each section */
@@ -121,13 +148,11 @@ img {
   border-right: 1px solid var(--line);
 }
 
-/* Shared: small uppercase mono label */
+/* Shared: small sentence-case label */
 .label {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
 }
 

@@ -1,0 +1,116 @@
+/* Base styles are each sketch's finished state; keyframes start from the "before" state.
+   So a paused sketch shows the before state, and reduced motion shows the result. */
+.root {
+  color: var(--fg);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.root * {
+  transform-box: view-box;
+  animation-play-state: paused;
+  animation-fill-mode: both;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease);
+}
+
+.playing * {
+  animation-play-state: running;
+}
+
+.t { font-family: var(--sans); font-size: 10px; fill: currentColor; opacity: 0.78; }
+.tInverse { font-family: var(--sans); font-size: 10px; fill: var(--bg); }
+.fill { fill: currentColor; }
+.faint { opacity: 0.3; }
+.stroke { fill: none; stroke: currentColor; }
+.paperStroke { fill: var(--bg); stroke: currentColor; }
+.track { fill: none; stroke: currentColor; stroke-opacity: 0.2; }
+.dashed { stroke-dasharray: 4 4; }
+.band { fill: var(--sk); fill-opacity: 0.12; }
+.accentFill { fill: var(--sk); }
+.accentStroke { fill: none; stroke: var(--sk); }
+
+/* Reframe */
+.needle { stroke: currentColor; transform-origin: 90px 130px; transform: rotate(140deg); animation-name: needle; animation-duration: 6s; }
+@keyframes needle { 0% { transform: rotate(0); } 35%, 85% { transform: rotate(140deg); } 100% { transform: rotate(0); } }
+.debate { animation-name: debate; animation-duration: 6s; }
+@keyframes debate { 0%, 38% { opacity: 0; } 44%, 85% { opacity: 1; } 95%, 100% { opacity: 0; } }
+.argue { stroke-dasharray: 90; animation-name: argue; animation-duration: 6s; }
+@keyframes argue { 0%, 44% { stroke-dashoffset: 90; } 60%, 100% { stroke-dashoffset: 0; } }
+.verdict { fill: var(--sk); stroke: currentColor; animation-name: verdict; animation-duration: 6s; }
+@keyframes verdict { 0%, 62% { fill: transparent; } 68%, 85% { fill: var(--sk); } 95%, 100% { fill: transparent; } }
+
+/* Reviver */
+.dot { animation-duration: 4.5s; }
+.lane1 { transform: translate(var(--x), 46px); animation-name: lane1; }
+.lane2 { transform: translate(var(--x), 90px); animation-name: lane2; }
+.lane3 { transform: translate(var(--x), 134px); animation-name: lane3; }
+@keyframes lane1 { 0% { transform: translate(14px, 90px); opacity: 0; } 10% { opacity: 1; } 30% { transform: translate(64px, 90px); } 45% { transform: translate(96px, 46px); } 100% { transform: translate(300px, 46px); } }
+@keyframes lane2 { 0% { transform: translate(14px, 90px); opacity: 0; } 10% { opacity: 1; } 30% { transform: translate(64px, 90px); } 45% { transform: translate(96px, 90px); } 100% { transform: translate(300px, 90px); } }
+@keyframes lane3 { 0% { transform: translate(14px, 90px); opacity: 0; } 10% { opacity: 1; } 30% { transform: translate(64px, 90px); } 45% { transform: translate(96px, 134px); } 100% { transform: translate(300px, 134px); } }
+
+/* Cognify */
+.module { fill: var(--sk); animation-name: module; animation-duration: 7s; }
+@keyframes module { 0% { fill: transparent; } 8%, 88% { fill: var(--sk); } 96%, 100% { fill: transparent; } }
+.progress { transform-origin: 22px 0; animation-name: progress; animation-duration: 7s; }
+@keyframes progress { 0% { transform: scaleX(0); } 50%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+/* CGM */
+.cycle1 { opacity: 0.15; animation-name: cycle1; animation-duration: 7s; }
+@keyframes cycle1 { 0%, 45% { opacity: 1; } 52%, 100% { opacity: 0.15; } }
+.cycle2 { stroke-dasharray: 420; animation-name: cycle2; animation-duration: 7s; }
+@keyframes cycle2 { 0%, 50% { stroke-dashoffset: 420; } 85%, 100% { stroke-dashoffset: 0; } }
+.label1, .label2 { font-family: var(--sans); font-size: 10px; fill: currentColor; animation-duration: 7s; }
+.label1 { opacity: 0; animation-name: label1; }
+.label2 { opacity: 0.78; animation-name: label2; }
+@keyframes label1 { 0%, 48% { opacity: 0.78; } 52%, 100% { opacity: 0; } }
+@keyframes label2 { 0%, 48% { opacity: 0; } 52%, 100% { opacity: 0.78; } }
+
+/* Vitamin D */
+.bar1, .bar2 { transform-box: fill-box; transform-origin: 50% 100%; animation-duration: 6s; }
+.bar2 { animation-name: bar2; }
+@keyframes bar2 { 0%, 35% { transform: scaleY(0); } 58%, 100% { transform: scaleY(1); } }
+.late { animation-name: late; animation-duration: 6s; }
+@keyframes late { 0%, 55% { opacity: 0; } 65%, 100% { opacity: 0.78; } }
+
+/* Day-case */
+.cell { animation-name: cell; animation-duration: 6s; }
+@keyframes cell { 0% { fill: transparent; } 6%, 92% { fill: var(--sk); } 100% { fill: transparent; } }
+
+/* Go-to-market: rows slide into rank order */
+.sA, .sB, .sC, .sD, .sE { animation-duration: 7s; }
+.sA { transform: translateY(-56px); animation-name: sA; }
+.sB { transform: translateY(84px); animation-name: sB; }
+.sC { transform: translateY(-84px); animation-name: sC; }
+.sD { transform: translateY(-28px); animation-name: sD; }
+.sE { transform: translateY(28px); animation-name: sE; }
+@keyframes sA { 0%, 30% { transform: translateY(0); } 50%, 92% { transform: translateY(-56px); } 100% { transform: translateY(0); } }
+@keyframes sB { 0%, 30% { transform: translateY(0); } 50%, 92% { transform: translateY(84px); } 100% { transform: translateY(0); } }
+@keyframes sC { 0%, 30% { transform: translateY(0); } 50%, 92% { transform: translateY(-84px); } 100% { transform: translateY(0); } }
+@keyframes sD { 0%, 30% { transform: translateY(0); } 50%, 92% { transform: translateY(-28px); } 100% { transform: translateY(0); } }
+@keyframes sE { 0%, 30% { transform: translateY(0); } 50%, 92% { transform: translateY(28px); } 100% { transform: translateY(0); } }
+.topBar { fill: var(--sk); animation-name: topBar; animation-duration: 7s; }
+@keyframes topBar { 0%, 50% { fill: currentColor; opacity: 0.3; } 56%, 92% { fill: var(--sk); opacity: 1; } 100% { fill: currentColor; opacity: 0.3; } }
+
+/* Castore */
+.system { animation-name: system; animation-duration: 7s; }
+@keyframes system { 0%, 20% { transform: translate(var(--dx), var(--dy)); } 45%, 90% { transform: translate(0, 0); } 100% { transform: translate(var(--dx), var(--dy)); } }
+.tangle { opacity: 0; animation-name: tangle; animation-duration: 7s; }
+@keyframes tangle { 0%, 20% { opacity: 0.6; } 35%, 92% { opacity: 0; } 100% { opacity: 0.6; } }
+.bus { animation-name: bus; animation-duration: 7s; }
+@keyframes bus { 0%, 45% { opacity: 0; } 55%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+/* CarePass */
+.scan { opacity: 0; animation-name: scan; animation-duration: 6s; }
+@keyframes scan { 0% { transform: translateY(0); opacity: 1; } 30% { transform: translateY(84px); opacity: 1; } 33%, 100% { opacity: 0; } }
+.card { animation-name: card; animation-duration: 6s; }
+@keyframes card { 0%, 32% { opacity: 0; transform: translateX(12px); } 45%, 92% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .root * { animation: none !important; }
+}

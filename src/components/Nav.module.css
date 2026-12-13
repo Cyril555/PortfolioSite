@@ -52,9 +52,8 @@
 
 .links a {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--ink-muted);
   transition: color 0.2s;
 }
@@ -94,14 +93,15 @@
 
 .cta {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
   height: 32px;
   display: inline-flex;
   align-items: center;
-  padding: 0 14px;
-  background: var(--ink-fg);
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  background: var(--sun);
   color: var(--ink);
   transition: opacity 0.2s;
 }
@@ -148,7 +148,7 @@
   display: block;
   padding: 18px 0;
   font-size: 24px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink-fg);
   border-bottom: 1px solid var(--ink-line);
 }

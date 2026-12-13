@@ -1,3 +1,4 @@
+import TriageGame from "./TriageGame";
 import styles from "./Hero.module.css";
 
 export const CV_PATH = "/Cyrilkumaar-Vijayakumar-CV.pdf";
@@ -15,6 +16,20 @@ export default function Hero() {
       <div className={styles.inner}>
         <div className={styles.grid}>
           <div className={styles.text}>
+            <div className={styles.byline}>
+              <img
+                src="/profile.jpg"
+                alt=""
+                className={styles.photo}
+                width={64}
+                height={64}
+                decoding="async"
+              />
+              <span>
+                <b>Dr Cyrilkumaar Vijayakumar</b>
+                <span>Doctor · Technologist · Strategist · London</span>
+              </span>
+            </div>
             <h1 className={styles.title}>Doctor turned technology consultant.</h1>
             <p className={styles.sub}>
               <span className={styles.focus}>Clinical AI, product and life-sciences strategy</span>
@@ -31,26 +46,9 @@ export default function Hero() {
             </div>
           </div>
 
-          <figure className={styles.figure}>
-            <span className={`${styles.tick} ${styles.tl}`} aria-hidden="true" />
-            <span className={`${styles.tick} ${styles.tr}`} aria-hidden="true" />
-            <span className={`${styles.tick} ${styles.bl}`} aria-hidden="true" />
-            <span className={`${styles.tick} ${styles.br}`} aria-hidden="true" />
-            <div className={styles.photoWrap}>
-              <img
-                src="/profile.jpg"
-                alt="Dr Cyrilkumaar Vijayakumar"
-                className={styles.photo}
-                width={1024}
-                height={1024}
-                decoding="async"
-              />
-            </div>
-            <figcaption className={styles.caption}>
-              <span>Dr Cyrilkumaar Vijayakumar</span>
-              <span>London</span>
-            </figcaption>
-          </figure>
+          <div className={styles.play}>
+            <TriageGame />
+          </div>
         </div>
 
         <dl className={styles.metrics}>

@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SectionHead from "@/components/SectionHead";
 import ProjectIcon from "@/components/ProjectIcon";
+import Sketch from "@/components/sketches/Sketch";
 import { getFeaturedProjects, getOtherProjects } from "@/lib/projects";
 import { PUBLICATIONS } from "@/lib/publications";
 import styles from "./work.module.css";
@@ -55,13 +56,13 @@ export default function WorkPage() {
               {featured.map((p) => {
                 const metric = p.metrics.find((m) => m.value);
                 return (
-                  <Link key={p.slug} href={`/projects/${p.slug}`} className={styles.featuredCard}>
+                  <Link key={p.slug} href={`/projects/${p.slug}`} className={styles.featuredCard} data-sketch-host>
                     <div className={styles.cardTop}>
                       <span className={styles.cardTag}>{p.tag}</span>
                       <span className={styles.cardDate}>{p.date}</span>
                     </div>
                     <div className={styles.cardTile}>
-                      <ProjectIcon slug={p.slug} size={32} />
+                      <Sketch slug={p.slug} trigger="hover" />
                     </div>
                     <h2 className={styles.cardTitle}>{p.title}</h2>
                     <p className={styles.cardSub}>{p.subtitle}</p>
@@ -71,7 +72,7 @@ export default function WorkPage() {
                         <span>{metric.label}</span>
                       </p>
                     )}
-                    <span className={styles.cardMore}>↳ Read case study</span>
+                    <span className={styles.cardMore}>Read case study →</span>
                   </Link>
                 );
               })}
