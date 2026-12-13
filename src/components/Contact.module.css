@@ -30,17 +30,16 @@
 
 .label {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
   margin-bottom: 24px;
 }
 
 .big {
   font-size: clamp(36px, 5vw, 64px);
-  font-weight: 300;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -52,7 +51,7 @@
 .sub {
   margin-top: 20px;
   font-size: 16px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--fg-soft);
   max-width: 34em;
 }
@@ -81,16 +80,15 @@
 .linkLabel {
   grid-column: 1;
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
 .value {
   grid-column: 1;
   font-size: 18px;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
